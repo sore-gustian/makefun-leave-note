@@ -1,7 +1,7 @@
 """Wednesday Is The Trap: the whole handover exchange, score 46.
 
-Writes the finished handover exchange to entry.txt in the output folder
-named by MAKEFUN_OUTPUT_DIR, falling back to /output.
+Writes the finished handover exchange, byte for byte, to entry.txt in
+the output folder named by MAKEFUN_OUTPUT_DIR, falling back to /output.
 """
 
 import os
@@ -18,7 +18,7 @@ Handover number 671, code 8D2399"""
 
 
 def main() -> int:
-    """Write the handover entry, with its trailing newline, to entry.txt."""
+    """Write the handover entry, trailing newline included, to entry.txt."""
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"

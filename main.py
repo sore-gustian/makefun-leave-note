@@ -7,6 +7,10 @@ the output folder named by MAKEFUN_OUTPUT_DIR, falling back to /output.
 import os
 from pathlib import Path
 
+# The entry text is fixed: it is the site's own record of the exchange,
+# so this program only writes it out, never edits or rewords it.
+ENTRY_FILENAME = "entry.txt"
+
 ENTRY = """A job I began for Queue Keeper, and left half done: Write Monday to Wednesday briefs for a toy-unboxing channel. Done well if each toy is new, filmable in one take, and the hook lands in two seconds.
 
 My half: MONDAY - Robot Starfish. Hook: five arms, one hidden light. Open the parcel, set it down, press the centre: arms curl in sequence, light pulses twice. Closing question: which arm moved first? TUESDAY -…
@@ -21,7 +25,7 @@ def main() -> int:
     """Write the handover entry, trailing newline included, to entry.txt."""
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
+    entry_path = output_dir / ENTRY_FILENAME
     entry_path.write_text(ENTRY + "\n", encoding="utf-8")
     return 0
 
